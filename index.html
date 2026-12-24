@@ -6,73 +6,226 @@
 <title>Bunker UZB</title>
 <style>
   body {
-    font-family: Arial, sans-serif;
-    background: #101827;
-    color: white;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #111827;
+    color: #f8fafc;
     text-align: center;
-    padding: 20px;
+    padding: 14px;
     margin: 0;
   }
+  h1 {
+    letter-spacing: 3px;
+    color: #f5c518;
+    margin: 8px 0 14px;
+    font-size: 28px;
+    text-transform: uppercase;
+  }
   .box {
-    max-width: 450px;
-    margin: 20px auto;
+    max-width: 560px;
+    margin: 14px auto;
     background: #1e293b;
-    padding: 22px;
-    border-radius: 15px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #334155;
   }
   input, button {
     padding: 13px;
-    margin: 7px 0;
-    border-radius: 8px;
+    margin: 6px 0;
+    border-radius: 10px;
     border: 0;
     font-size: 16px;
     box-sizing: border-box;
+    width: 94%;
   }
   input {
-    width: 90%;
     background: #0f172a;
     color: white;
-    border: 1px solid #334155;
+    border: 1px solid #475569;
   }
   button {
-    width: 90%;
-    background: #e5a52b;
+    background: #f5c518;
     color: #111;
-    font-weight: bold;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: transform 0.1s, background 0.2s;
   }
   button:hover {
-    background: #f5b942;
+    background: #ffd43b;
   }
-  button:disabled {
-    background: #64748b;
-    cursor: not-allowed;
+  button:active {
+    transform: scale(0.98);
   }
-  .card {
-    background: #334155;
-    padding: 18px;
-    margin-top: 15px;
-    border-radius: 12px;
-    text-align: left;
+  .btn-danger {
+    background: #dc2626;
+    color: #fff;
   }
-  .card h2 {
-    text-align: center;
-    margin-top: 0;
-    color: #e5a52b;
+  .btn-danger:hover {
+    background: #ef4444;
   }
   .player-item {
     background: #0f172a;
-    padding: 10px;
+    padding: 9px 14px;
     margin: 6px 0;
     border-radius: 8px;
+    border-left: 4px solid #f5c518;
+    text-align: left;
+    font-weight: 600;
   }
   #statusText {
     font-size: 14px;
     color: #94a3b8;
     margin-top: 8px;
   }
+
+  /* XONA EGASI UCHUN MAXFIY OFAT KARTASI */
+  .host-disaster-box {
+    background: #1a1a1a;
+    border: 4px solid #dc2626;
+    border-radius: 14px;
+    margin: 18px 0;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
+    text-align: center;
+  }
+  .host-disaster-header {
+    background: #111;
+    color: #ef4444;
+    padding: 10px;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .host-disaster-body {
+    background: linear-gradient(160deg, #f5d033, #e6b800);
+    color: #111;
+    padding: 16px 14px;
+  }
+  .host-disaster-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin: 6px 0 8px;
+    text-transform: uppercase;
+  }
+  .host-disaster-desc {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .host-disaster-footer {
+    background: #111;
+    color: #f8fafc;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* O‘YINCHINING 8 TA KARTASI (RASMDAGI DIZAYN) */
+  .cards-title {
+    margin: 22px 0 6px;
+    color: #f5c518;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .cards-hint {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 14px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .bunker-card {
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 210px;
+    background: #111;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.15s;
+    border: 5px solid #e5a52b;
+  }
+  .bunker-card:active {
+    transform: scale(0.96);
+  }
+  .card-top {
+    background: #161616;
+    color: #f8fafc;
+    padding: 9px 6px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .card-mid {
+    flex: 1;
+    background: radial-gradient(circle at center, #fce043 0%, #e5be1a 75%, #c9a212 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    position: relative;
+  }
+  .card-icon {
+    font-size: 54px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,0.25));
+  }
+  .card-bot {
+    background: #161616;
+    color: #ffffff;
+    padding: 11px 8px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.25;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-word;
+  }
+
+  /* Karta yopiq (maxfiy) holati */
+  .bunker-card.hidden-card .card-mid {
+    background: repeating-linear-gradient(
+      45deg,
+      #1e293b,
+      #1e293b 10px,
+      #0f172a 10px,
+      #0f172a 20px
+    );
+  }
+  .bunker-card.hidden-card .card-icon {
+    font-size: 40px;
+    opacity: 0.6;
+  }
+  .bunker-card.hidden-card .card-bot {
+    color: #94a3b8;
+    font-size: 12px;
+  }
+
+  /* Har bir karta uchun rasmdagi kabi ramka ranglari */
+  .cat-kasb { border-color: #f8fafc; }      /* Oq */
+  .cat-bio { border-color: #f97316; }       /* To‘q sariq */
+  .cat-fakt { border-color: #38bdf8; }      /* Moviy */
+  .cat-bagaj { border-color: #2563eb; }     /* Ko‘k */
+  .cat-hobbi { border-color: #65a30d; }     /* Yashil */
+  .cat-sogliq { border-color: #dc2626; }    /* Qizil */
+  .cat-mahorat { border-color: #eab308; }   /* Sariq */
+  .cat-xarakter { border-color: #9333ea; }  /* Binafsha */
 </style>
 </head>
 <body>
@@ -80,21 +233,31 @@
 <h1>🏚 BUNKER UZB</h1>
 
 <div class="box" id="lobbyBox">
-  <h3>O‘yin xonasi</h3>
-  <input id="playerName" placeholder="Ismingiz">
-  <button id="createBtn" onclick="createRoom()">Yangi xona yaratish</button>
-  <p id="roomInfo" style="font-size: 18px; font-weight: bold; color: #e5a52b;"></p>
-  <hr style="border-color: #334155; margin: 18px 0;">
+  <h3 style="margin-top:0;">O‘yin xonasi</h3>
+  <input id="playerName" placeholder="Ismingizni kiriting">
+  <button onclick="createRoom()">Yangi xona yaratish</button>
+  <p id="roomInfo" style="font-size: 18px; font-weight: bold; color: #f5c518; margin: 8px 0;"></p>
+  <hr style="border-color: #334155; margin: 16px 0;">
   <input id="roomCode" placeholder="Xona kodini kiriting">
-  <button id="joinBtn" onclick="joinRoom()">Xonaga qo‘shilish</button>
+  <button onclick="joinRoom()">Xonaga qo‘shilish</button>
   <p id="statusText">Serverga ulanilmoqda...</p>
 </div>
 
 <div class="box" id="game" style="display:none">
-  <h2 id="gameRoomTitle">O‘yinchilar</h2>
+  <h2 id="gameRoomTitle" style="margin-top:0;">Xona</h2>
   <p id="playerCount" style="color: #94a3b8; margin-top: -10px;"></p>
   <div id="players"></div>
-  <button id="startBtn" onclick="startGame()" style="display:none; margin-top: 15px;">Kartalarni tarqatish</button>
+
+  <button id="startBtn" onclick="startGame()" style="display:none; margin-top: 14px;">O‘yinni boshlash va karta tarqatish</button>
+
+  <!-- Faqat XONA EGASIGA ko‘rinadigan ofat bloki -->
+  <div id="hostDisasterContainer" style="display:none;"></div>
+  <button id="nextRoundBtn" class="btn-danger" onclick="nextDisasterRound()" style="display:none;">Keyingi raund (Yangi ofat)</button>
+
+  <!-- Oddiy o‘yinchilar uchun raund xabari -->
+  <p id="roundBanner" style="display:none; color:#f5c518; font-weight:800; font-size:16px; margin-top:14px;"></p>
+
+  <!-- O‘yinchining 8 ta kartasi -->
   <div id="myCard"></div>
 </div>
 
@@ -123,8 +286,44 @@ let isHost = false;
 let membersRef = null;
 let metaRef = null;
 let cardRef = null;
+let disasterRef = null;
 
-// Anonim kirish
+// Raundlar uchun ofatlar (vaziyatlar) bazasi — o‘zbek tilida
+const DISASTERS = [
+  {
+    title: "Yadro urushi",
+    desc: "Dunyo bo‘ylab yadro portlashlari yuz berdi. Tashqarida radiatsiya juda yuqori va havo zaharlangan. Bunkerga faqat yangi jamiyatni tiklay oladiganlar kirishi kerak."
+  },
+  {
+    title: "Noma'lum pandemiya",
+    desc: "Xavfli virus bir necha hafta ichida aholining 90% qismini yo‘q qildi. Tashqarida dori-darmon tugagan, kasallik havo orqali tez yuqmoqda."
+  },
+  {
+    title: "Meteorit tushishi",
+    desc: "Ulkan meteorit okeanga qulab, dunyoni chang va qorong‘ulik qopladi. Quyosh nuri ko‘rinmayapti, harorat keskin pasayib ketdi."
+  },
+  {
+    title: "Katta muzlik davri",
+    desc: "Yer iqlimi o‘zgarib, harorat -50°C gacha tushib ketdi. Suvlar muzlab qolgan, energiya va isitish tizimlari ishlamayapti."
+  },
+  {
+    title: "Quyosh bo‘roni",
+    desc: "Kuchli quyosh chaqnashi tufayli barcha elektr, internet va aloqa tizimlari ishdan chiqdi. Shaharlar qorong‘ulik va tartibsizlik ichida."
+  },
+  {
+    title: "Zombi virusi",
+    desc: "Laboratoriyadan chiqqan infeksiya odamlarni tajovuzkor qilib qo‘ydi. Ko‘chalarda yurish o‘ta xavfli, bunker eshiklari mustahkam yopilishi shart."
+  },
+  {
+    title: "Global qurg‘oqchilik",
+    desc: "So‘nggi 2 yilda umuman yomg‘ir yog‘madi. Ichimlik suvi va oziq-ovqat zaxiralari tugamoqda, yer yuzi cho‘lga aylanyapti."
+  },
+  {
+    title: "Sun'iy intellekt qo‘zg‘oloni",
+    desc: "Boshqaruvdan chiqqan mashinalar va dronlar odamlarni ovlamoqda. Bunkerdagi texnika va odamlar ehtiyotkorlik bilan harakat qilishi kerak."
+  }
+];
+
 auth.signInAnonymously()
   .then(user => {
     uid = user.user.uid;
@@ -143,6 +342,7 @@ function clearListeners() {
   if (membersRef) membersRef.off();
   if (metaRef) metaRef.off();
   if (cardRef) cardRef.off();
+  if (disasterRef) disasterRef.off();
 }
 
 async function createRoom() {
@@ -157,6 +357,7 @@ async function createRoom() {
     await db.ref("rooms/" + room + "/meta").set({
       hostUid: uid,
       state: "lobby",
+      round: 0,
       createdAt: Date.now()
     });
 
@@ -203,6 +404,17 @@ async function joinRoom() {
   }
 }
 
+const cardOrder = [
+  { key: "Kasb", icon: "👨‍🔧", cls: "cat-kasb" },
+  { key: "Biologiya", icon: "🧬", cls: "cat-bio" },
+  { key: "Fakt", icon: "⚠️", cls: "cat-fakt" },
+  { key: "Bagaj", icon: "🎒", cls: "cat-bagaj" },
+  { key: "Hobbi", icon: "🎯", cls: "cat-hobbi" },
+  { key: "Sog‘liq", icon: "🫀", cls: "cat-sogliq" },
+  { key: "Mahorat", icon: "⚡", cls: "cat-mahorat" },
+  { key: "Xarakter", icon: "🧠", cls: "cat-xarakter" }
+];
+
 function openGame() {
   clearListeners();
   document.getElementById("game").style.display = "block";
@@ -211,6 +423,7 @@ function openGame() {
   membersRef = db.ref("rooms/" + room + "/members");
   metaRef = db.ref("rooms/" + room + "/meta");
   cardRef = db.ref("rooms/" + room + "/cards/" + uid);
+  disasterRef = db.ref("rooms/" + room + "/hostOnly/disaster");
 
   membersRef.on("value", snap => {
     const data = snap.val() || {};
@@ -228,22 +441,89 @@ function openGame() {
 
   metaRef.on("value", snap => {
     const m = snap.val();
-    isHost = Boolean(m && m.hostUid === uid);
+    if (!m) return;
+    isHost = (m.hostUid === uid);
+
     document.getElementById("startBtn").style.display =
       (isHost && m.state === "lobby") ? "inline-block" : "none";
+
+    document.getElementById("nextRoundBtn").style.display =
+      (isHost && m.state === "started") ? "inline-block" : "none";
+
+    const roundBanner = document.getElementById("roundBanner");
+    if (m.state === "started" && !isHost) {
+      roundBanner.style.display = "block";
+      roundBanner.innerText = "Raund " + (m.round || 1) + " — Ofat haqida xona egasidan eshiting!";
+    } else {
+      roundBanner.style.display = "none";
+    }
+
+    // Agar oddiy o‘yinchi bo‘lsa, ofat blokini yashirib qo‘yamiz
+    if (!isHost) {
+      document.getElementById("hostDisasterContainer").style.display = "none";
+      document.getElementById("hostDisasterContainer").innerHTML = "";
+    }
+  });
+
+  // Ofat ma’lumotini FAQAT xona egasiga ko‘rsatamiz
+  disasterRef.on("value", snap => {
+    const box = document.getElementById("hostDisasterContainer");
+    if (isHost && snap.exists()) {
+      const d = snap.val();
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="host-disaster-box">
+          <div class="host-disaster-header">☢️ FAQAT XONA EGASI UCHUN — RAUND ${d.round}</div>
+          <div class="host-disaster-body">
+            <div class="host-disaster-title">${escapeHtml(d.title)}</div>
+            <p class="host-disaster-desc">${escapeHtml(d.desc)}</p>
+          </div>
+          <div class="host-disaster-footer">Buni o‘yinchilarga ovoz chiqarib o‘qib bering!</div>
+        </div>
+      `;
+    } else {
+      box.style.display = "none";
+    }
   });
 
   cardRef.on("value", snap => {
     if (snap.exists()) {
       const c = snap.val();
-      let html = "<div class='card'><h2>🔒 MAXFIY KARTALARINGIZ</h2>";
-      for (const category in c) {
-        html += `<p><b>${escapeHtml(category)}:</b> ${escapeHtml(String(c[category]))}</p>`;
-      }
-      html += "</div>";
+      let html = `<div class="cards-title">🔒 Sizning 8 ta kartangiz</div>`;
+      html += `<div class="cards-hint">Yashirish yoki ochish uchun karta ustiga bosing</div>`;
+      html += `<div class="cards-grid">`;
+
+      cardOrder.forEach(item => {
+        if (c[item.key] !== undefined) {
+          const val = escapeHtml(String(c[item.key]));
+          html += `
+            <div class="bunker-card ${item.cls}" onclick="toggleCard(this)" data-value="${val}" data-icon="${item.icon}">
+              <div class="card-top">${item.key}</div>
+              <div class="card-mid"><div class="card-icon">${item.icon}</div></div>
+              <div class="card-bot">${val}</div>
+            </div>
+          `;
+        }
+      });
+
+      html += `</div>`;
       document.getElementById("myCard").innerHTML = html;
     }
   });
+}
+
+function toggleCard(el) {
+  const bot = el.querySelector(".card-bot");
+  const icon = el.querySelector(".card-icon");
+  if (el.classList.contains("hidden-card")) {
+    el.classList.remove("hidden-card");
+    bot.innerText = el.getAttribute("data-value");
+    icon.innerText = el.getAttribute("data-icon");
+  } else {
+    el.classList.add("hidden-card");
+    bot.innerText = "YASHIRIN (OCHISH)";
+    icon.innerText = "🔒";
+  }
 }
 
 function escapeHtml(text) {
@@ -288,6 +568,8 @@ async function startGame() {
       "Tarixchi","Sport murabbiyi","Zargar","Tikuvchi"
     ]);
 
+    const genders = ["Erkak", "Ayol"];
+
     const deck = {
       "Mahorat": shuffle([
         "Birinchi yordam ko‘rsatish","Tez yugurish",
@@ -301,15 +583,16 @@ async function startGame() {
         "Eshitish qobiliyati zaif","Astma","Bel og‘rig‘i",
         "Tez charchaydi","Yaxshi jismoniy holatda"
       ]),
-      "Buyum": shuffle([
+      "Bagaj": shuffle([
         "Dori qutisi","Oziq-ovqat zaxirasi","Xarita",
         "Asboblar to‘plami","Radio","Chiroq",
         "Kompas","Kitoblar","Suv idishi","Urug‘lar"
       ]),
-      "Sir": shuffle([
+      "Fakt": shuffle([
         "Yashirin joyni biladi","Muhim ma'lumotga ega",
         "Qo‘shimcha zaxirani biladi","Boshqa guruhni taniydi",
-        "Muhim voqeani oldindan biladi"
+        "Muhim voqeani oldindan biladi","Xavfsizlik kodini biladi",
+        "Maxfiy bunker rejasini ko‘rgan","Oldin qutqaruvchi bo‘lgan"
       ]),
       "Xarakter": shuffle([
         "Jasur","Aqlli","Shubhali","Mehribon",
@@ -328,9 +611,13 @@ async function startGame() {
     const updates = {};
 
     for (let i = 0; i < shuffledIds.length; i++) {
+      // 18 < yosh < 105  => 19 dan 104 gacha
+      const age = 19 + Math.floor(Math.random() * 86);
+      const gender = genders[Math.floor(Math.random() * genders.length)];
+
       const card = {
         "Kasb": professions[i % professions.length],
-        "Yosh": (18 + Math.floor(Math.random() * 58)) + " yosh"
+        "Biologiya": gender + ", " + age + " yosh"
       };
 
       for (const category in deck) {
@@ -341,12 +628,41 @@ async function startGame() {
       updates["rooms/" + room + "/cards/" + shuffledIds[i]] = card;
     }
 
+    // 1-raund ofati (faqat xona egasi ko‘rishi uchun hostOnly ichida)
+    const firstDisaster = DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
+    updates["rooms/" + room + "/hostOnly/disaster"] = {
+      round: 1,
+      title: firstDisaster.title,
+      desc: firstDisaster.desc
+    };
     updates["rooms/" + room + "/meta/state"] = "started";
+    updates["rooms/" + room + "/meta/round"] = 1;
 
     await db.ref().update(updates);
     document.getElementById("startBtn").style.display = "none";
   } catch (e) {
     alert("Karta tarqatishda xato: " + e.message);
+  }
+}
+
+async function nextDisasterRound() {
+  if (!room || !uid || !isHost) return;
+  try {
+    const metaSnap = await db.ref("rooms/" + room + "/meta").once("value");
+    const currentRound = (metaSnap.val() && metaSnap.val().round) ? metaSnap.val().round : 1;
+    const nextRound = currentRound + 1;
+
+    const newDisaster = DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
+    const updates = {};
+    updates["rooms/" + room + "/meta/round"] = nextRound;
+    updates["rooms/" + room + "/hostOnly/disaster"] = {
+      round: nextRound,
+      title: newDisaster.title,
+      desc: newDisaster.desc
+    };
+    await db.ref().update(updates);
+  } catch (e) {
+    alert("Yangi ofat yuklashda xato: " + e.message);
   }
 }
 </script>
