@@ -194,7 +194,7 @@ async function startGame(){
    const values=deck[category];
    card[category]=values[Math.floor(Math.random()*values.length)];
   }
-
+   console.log("YUBORILAYOTGAN KARTALAR:", card);
   await db.ref("rooms/"+room+"/cards/"+ids[i]).set(card);
  }
 
