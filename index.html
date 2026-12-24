@@ -73,6 +73,14 @@
     border-left: 4px solid #f5c518;
     text-align: left;
     font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .player-badge {
+    font-size: 12px;
+    color: #94a3b8;
+    font-weight: 400;
   }
   #statusText {
     font-size: 14px;
@@ -176,7 +184,6 @@
     align-items: center;
     justify-content: center;
     padding: 12px;
-    position: relative;
   }
   .card-icon {
     font-size: 54px;
@@ -198,7 +205,7 @@
     word-break: break-word;
   }
 
-  /* Karta yopiq (maxfiy) holati */
+  /* Karta yopiq holati */
   .bunker-card.hidden-card .card-mid {
     background: repeating-linear-gradient(
       45deg,
@@ -217,7 +224,7 @@
     font-size: 12px;
   }
 
-  /* Har bir karta uchun rasmdagi kabi ramka ranglari */
+  /* Kategoriya ramka ranglari */
   .cat-kasb { border-color: #f8fafc; }      /* Oq */
   .cat-bio { border-color: #f97316; }       /* To‘q sariq */
   .cat-fakt { border-color: #38bdf8; }      /* Moviy */
@@ -324,6 +331,18 @@ const DISASTERS = [
   }
 ];
 
+// Aniq 8 ta karta ro‘yxati (Jins va Yosh bitta "Biologiya" kartasida)
+const cardOrder = [
+  { key: "Kasb", icon: "👨‍🔧", cls: "cat-kasb" },
+  { key: "Biologiya", icon: "🧬", cls: "cat-bio" },
+  { key: "Fakt", icon: "⚠️", cls: "cat-fakt" },
+  { key: "Bagaj", icon: "🎒", cls: "cat-bagaj" },
+  { key: "Hobbi", icon: "🎯", cls: "cat-hobbi" },
+  { key: "Sog‘liq", icon: "🫀", cls: "cat-sogliq" },
+  { key: "Mahorat", icon: "⚡", cls: "cat-mahorat" },
+  { key: "Xarakter", icon: "🧠", cls: "cat-xarakter" }
+];
+
 auth.signInAnonymously()
   .then(user => {
     uid = user.user.uid;
@@ -404,17 +423,6 @@ async function joinRoom() {
   }
 }
 
-const cardOrder = [
-  { key: "Kasb", icon: "👨‍🔧", cls: "cat-kasb" },
-  { key: "Biologiya", icon: "🧬", cls: "cat-bio" },
-  { key: "Fakt", icon: "⚠️", cls: "cat-fakt" },
-  { key: "Bagaj", icon: "🎒", cls: "cat-bagaj" },
-  { key: "Hobbi", icon: "🎯", cls: "cat-hobbi" },
-  { key: "Sog‘liq", icon: "🫀", cls: "cat-sogliq" },
-  { key: "Mahorat", icon: "⚡", cls: "cat-mahorat" },
-  { key: "Xarakter", icon: "🧠", cls: "cat-xarakter" }
-];
-
 function openGame() {
   clearListeners();
   document.getElementById("game").style.display = "block";
@@ -434,7 +442,11 @@ function openGame() {
     ids.forEach((id, index) => {
       const pName = data[id] && data[id].name ? data[id].name : "Noma'lum";
       const meTag = (id === uid) ? " (Siz)" : "";
-      html += `<div class="player-item">${index + 1}. ${escapeHtml(pName)}${meTag}</div>`;
+      html += `
+        <div class="player-item">
+          <span>${index + 1}. ${escapeHtml(pName)}${meTag}</span>
+          <span class="player-badge">ID: ${id.slice(0, 5)}</span>
+        </div>`;
     });
     document.getElementById("players").innerHTML = html;
   });
@@ -458,14 +470,12 @@ function openGame() {
       roundBanner.style.display = "none";
     }
 
-    // Agar oddiy o‘yinchi bo‘lsa, ofat blokini yashirib qo‘yamiz
     if (!isHost) {
       document.getElementById("hostDisasterContainer").style.display = "none";
       document.getElementById("hostDisasterContainer").innerHTML = "";
     }
   });
 
-  // Ofat ma’lumotini FAQAT xona egasiga ko‘rsatamiz
   disasterRef.on("value", snap => {
     const box = document.getElementById("hostDisasterContainer");
     if (isHost && snap.exists()) {
@@ -488,28 +498,31 @@ function openGame() {
 
   cardRef.on("value", snap => {
     if (snap.exists()) {
-      const c = snap.val();
-      let html = `<div class="cards-title">🔒 Sizning 8 ta kartangiz</div>`;
-      html += `<div class="cards-hint">Yashirish yoki ochish uchun karta ustiga bosing</div>`;
-      html += `<div class="cards-grid">`;
-
-      cardOrder.forEach(item => {
-        if (c[item.key] !== undefined) {
-          const val = escapeHtml(String(c[item.key]));
-          html += `
-            <div class="bunker-card ${item.cls}" onclick="toggleCard(this)" data-value="${val}" data-icon="${item.icon}">
-              <div class="card-top">${item.key}</div>
-              <div class="card-mid"><div class="card-icon">${item.icon}</div></div>
-              <div class="card-bot">${val}</div>
-            </div>
-          `;
-        }
-      });
-
-      html += `</div>`;
-      document.getElementById("myCard").innerHTML = html;
+      renderMyCards(snap.val());
     }
   });
+}
+
+function renderMyCards(c) {
+  let html = `<div class="cards-title">🔒 Sizning 8 ta kartangiz</div>`;
+  html += `<div class="cards-hint">Yashirish yoki ochish uchun karta ustiga bosing</div>`;
+  html += `<div class="cards-grid">`;
+
+  cardOrder.slice(0, 8).forEach(item => {
+    if (c[item.key] !== undefined) {
+      const val = escapeHtml(String(c[item.key]));
+      html += `
+        <div class="bunker-card ${item.cls}" onclick="toggleCard(this)" data-value="${val}" data-icon="${item.icon}">
+          <div class="card-top">${item.key}</div>
+          <div class="card-mid"><div class="card-icon">${item.icon}</div></div>
+          <div class="card-bot">${val}</div>
+        </div>
+      `;
+    }
+  });
+
+  html += `</div>`;
+  document.getElementById("myCard").innerHTML = html;
 }
 
 function toggleCard(el) {
@@ -545,15 +558,20 @@ async function startGame() {
   if (!room || !uid) return;
   if (!isHost) return alert("Faqat xona yaratuvchisi o‘yinni boshlay oladi!");
 
+  const startBtn = document.getElementById("startBtn");
+  startBtn.disabled = true;
+
   try {
     const membersSnap = await db.ref("rooms/" + room + "/members").once("value");
     const membersData = membersSnap.val() || {};
     const ids = Object.keys(membersData);
 
     if (ids.length < 2) {
+      startBtn.disabled = false;
       return alert("Hozir xonada " + ids.length + " ta o‘yinchi bor. Kamida 2 ta o‘yinchi kerak!");
     }
     if (ids.length > 16) {
+      startBtn.disabled = false;
       return alert("Maksimal 16 o‘yinchi!");
     }
 
@@ -608,10 +626,11 @@ async function startGame() {
     };
 
     const shuffledIds = shuffle(ids);
-    const updates = {};
 
+    // 1. Har bir o‘yinchining 8 ta kartasini alohida manzilga yozamiz
     for (let i = 0; i < shuffledIds.length; i++) {
-      // 18 < yosh < 105  => 19 dan 104 gacha
+      const targetId = shuffledIds[i];
+      // 18 < yosh < 105 => 19 dan 104 gacha
       const age = 19 + Math.floor(Math.random() * 86);
       const gender = genders[Math.floor(Math.random() * genders.length)];
 
@@ -625,22 +644,26 @@ async function startGame() {
         card[category] = values[i % values.length];
       }
 
-      updates["rooms/" + room + "/cards/" + shuffledIds[i]] = card;
+      await db.ref("rooms/" + room + "/cards/" + targetId).set(card);
     }
 
-    // 1-raund ofati (faqat xona egasi ko‘rishi uchun hostOnly ichida)
+    // 2. 1-raund ofati (faqat xona egasi ko‘rishi uchun)
     const firstDisaster = DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
-    updates["rooms/" + room + "/hostOnly/disaster"] = {
+    await db.ref("rooms/" + room + "/hostOnly/disaster").set({
       round: 1,
       title: firstDisaster.title,
       desc: firstDisaster.desc
-    };
-    updates["rooms/" + room + "/meta/state"] = "started";
-    updates["rooms/" + room + "/meta/round"] = 1;
+    });
 
-    await db.ref().update(updates);
-    document.getElementById("startBtn").style.display = "none";
+    // 3. Xona holatini yangilaymiz
+    await db.ref("rooms/" + room + "/meta").update({
+      state: "started",
+      round: 1
+    });
+
+    startBtn.style.display = "none";
   } catch (e) {
+    startBtn.disabled = false;
     alert("Karta tarqatishda xato: " + e.message);
   }
 }
@@ -653,14 +676,14 @@ async function nextDisasterRound() {
     const nextRound = currentRound + 1;
 
     const newDisaster = DISASTERS[Math.floor(Math.random() * DISASTERS.length)];
-    const updates = {};
-    updates["rooms/" + room + "/meta/round"] = nextRound;
-    updates["rooms/" + room + "/hostOnly/disaster"] = {
+    await db.ref("rooms/" + room + "/hostOnly/disaster").set({
       round: nextRound,
       title: newDisaster.title,
       desc: newDisaster.desc
-    };
-    await db.ref().update(updates);
+    });
+    await db.ref("rooms/" + room + "/meta").update({
+      round: nextRound
+    });
   } catch (e) {
     alert("Yangi ofat yuklashda xato: " + e.message);
   }
