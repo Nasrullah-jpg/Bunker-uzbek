@@ -107,39 +107,101 @@ function openGame(){
  db.ref("rooms/"+room+"/cards/"+uid).on("value",snap=>{
   if(snap.exists()){
    const c=snap.val();
-   document.getElementById("myCard").innerHTML=
-    "<div class='card'><h2>🔒 SIZNING MAXFIY KARTANGIZ</h2><h3>"+c.title+"</h3><p>"+c.info+"</p></div>";
-  }
- });
+let html="<div class='card'><h2>🔒 MAXFIY KARTALARINGIZ</h2>";
+for(const category in c){
+ html+="<p><b>"+category+":</b> "+c[category]+"</p>";
+}
+html+="</div>";
+document.getElementById("myCard").innerHTML=html;
 }
 
 async function startGame(){
- const members=await db.ref("rooms/"+room+"/members").get();
- if(members.numChildren()<2) return alert("Kamida 2 o‘yinchi kerak!");
- const cards=[
-  ["Kasb","Shifokor"],["Kasb","Muhandis"],["Kasb","O‘qituvchi"],
-  ["Kasb","Oshpaz"],["Kasb","Dasturchi"],["Kasb","Dehqon"],
-  ["Kasb","Haydovchi"],["Kasb","Olim"],
-  ["Sog‘liq","Sog‘lom"],["Sog‘liq","Allergiyasi bor"],
-  ["Yosh","25 yosh"],["Yosh","40 yosh"],
-  ["Buyum","Oziq-ovqat zaxirasi"],["Buyum","Dori qutisi"],
-  ["Sir","Maxfiy ma’lumotga egasiz"],["Sir","Sizda xarita bor"]
- ];
- const ids=[];
- members.forEach(p=>ids.push(p.key));
- for(let i=ids.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [ids[i],ids[j]]=[ids[j],ids[i]];
- }
+ const members = await db.ref("rooms/"+room+"/members").get();
+ const ids = [];
+ members.forEach(p => ids.push(p.key));
+
+ if(ids.length < 2)
+  return alert("Kamida 2 o‘yinchi kerak!");
+ if(ids.length > 16)
+  return alert("Maksimal 16 o‘yinchi!");
+
+ const shuffle = arr => {
+  for(let i=arr.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+ };
+
+ const professions = shuffle([
+  "Shifokor","Muhandis","O‘qituvchi","Oshpaz",
+  "Dasturchi","Olim","Arxitektor","Uchuvchi",
+  "Dehqon","Veterinar","Jurnalist","Tarjimon",
+  "Elektrik","Dizayner","Geolog","Psixolog",
+  "Advokat","Iqtisodchi","Astronom","Fotograf",
+  "Haydovchi","Quruvchi","Kimyogar","Biolog",
+  "Musiqachi","Rassom","Mexanik","Ekolog",
+  "Tarixchi","Sport murabbiyi","Zargar","Tikuvchi"
+ ]);
+
+ const deck = {
+  "Mahorat":[
+   "Birinchi yordam ko‘rsatish","Tez yugurish",
+   "Ovqat tayyorlash","Xarita o‘qish","Ta'mirlash",
+   "Bir necha til bilish","Muammoni tez hal qilish",
+   "Suzish","Dasturlash","Muzokara olib borish",
+   "O‘simliklarni parvarishlash","Jamoani boshqarish"
+  ],
+  "Sog‘liq":[
+   "Mutlaqo sog‘lom","Allergiyasi bor","Ko‘rish qobiliyati zaif",
+   "Eshitish qobiliyati zaif","Astma","Bel og‘rig‘i",
+   "Tez charchaydi","Yaxshi jismoniy holatda"
+  ],
+  "Buyum":[
+   "Dori qutisi","Oziq-ovqat zaxirasi","Xarita",
+   "Asboblar to‘plami","Radio","Chiroq",
+   "Kompas","Kitoblar","Suv idishi","Urug‘lar"
+  ],
+  "Sir":[
+   "Yashirin joyni biladi","Muhim ma'lumotga ega",
+   "Qo‘shimcha zaxirani biladi","Boshqa guruhni taniydi",
+   "Muhim voqeani oldindan biladi"
+  ],
+  "Xarakter":[
+   "Jasur","Aqlli","Shubhali","Mehribon",
+   "Yetakchi","Sabrli","Qiziquvchan","Ishonchli",
+   "Hazilkash","Mustaqil"
+  ],
+  "Hobbi":[
+   "Kitob o‘qish","Shaxmat","Rasm chizish",
+   "Gitara chalish","Bog‘dorchilik","Baliq ovlash",
+   "Fotografiya","Shaxmat o‘ynash","Sayohat",
+   "Pazandachilik","Sport","Musiqa"
+  ]
+ };
+
+ for(const category in deck) shuffle(deck[category]);
+
+ shuffle(ids);
+
  for(let i=0;i<ids.length;i++){
-  const c=cards[Math.floor(Math.random()*cards.length)];
-  await db.ref("rooms/"+room+"/cards/"+ids[i]).set({
-   title:c[0],info:c[1]
-  });
+  const card = {
+   "Kasb": professions[i],
+   "Yosh": (18+Math.floor(Math.random()*88))+" yosh"
+  };
+
+  for(const category in deck){
+   const values=deck[category];
+   card[category]=values[Math.floor(Math.random()*values.length)];
+  }
+
+  await db.ref("rooms/"+room+"/cards/"+ids[i]).set(card);
  }
+
  await db.ref("rooms/"+room+"/meta/state").set("started");
  document.getElementById("startBtn").style.display="none";
 }
+
 </script>
 </body>
 </html>
