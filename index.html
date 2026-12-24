@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunker UZB</title>
+<style>
+body{font-family:Arial;background:#101827;color:white;text-align:center;padding:20px}
+.box{max-width:450px;margin:20px auto;background:#1e293b;padding:22px;border-radius:15px}
+input,button{padding:13px;margin:7px;border-radius:8px;border:0;font-size:16px}
+input{width:80%}button{background:#e5a52b;color:#111;font-weight:bold}
+.card{background:#334155;padding:18px;margin:12px;border-radius:12px}
+</style>
+</head>
+<body>
+<h1>🏚️ BUNKER UZB</h1>
+<div class="box">
+ <h3>O‘yin xonasi</h3>
+ <button onclick="createRoom()">Xona yaratish</button>
+ <p id="roomInfo"></p>
+ <hr>
+ <input id="roomCode" placeholder="Xona kodini kiriting">
+ <br>
+ <input id="playerName" placeholder="Ismingiz">
+ <br>
+ <button onclick="joinRoom()">Xonaga qo‘shilish</button>
+</div>
+<div class="box" id="game" style="display:none">
+ <h2>O‘yinchilar</h2>
+ <div id="players"></div>
+ <button id="startBtn" onclick="startGame()" style="display:none">Kartalarni tarqatish</button>
+ <div id="myCard"></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+ apiKey: 1:209033264933:web:c388dc8a78a7308f6be4cc
+ authDomain: "bunker-uzb.firebaseapp.com",
+ databaseURL: "https://bunker-uzb-default-rtdb.europe-west1.firebasedatabase.app",
+ projectId: "bunker-uzb",
+ storageBucket: "bunker-uzb.firebasestorage.app",
+ messagingSenderId: "209033264933",
+ appId: "1:209033264933:web:c388dc8a78a7308f6be4cc"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+let uid, room, isHost=false;
+
+auth.signInAnonymously().then(user=>{
+ uid=user.user.uid;
+}).catch(e=>alert("Kirish xatosi: "+e.message));
+
+function code(){
+ return Math.random().toString(36).substring(2,8).toUpperCase();
+}
+
+async function createRoom(){
+ if(!uid) return alert("Bir oz kuting!");
+ const name=document.getElementById("playerName").value.trim();
+ if(!name) return alert("Ismingizni yozing!");
+ room=code();
+ isHost=true;
+ await db.ref("rooms/"+room+"/meta").set({
+  hostUid:uid,state:"lobby",createdAt:Date.now()
+ });
+ await db.ref("rooms/"+room+"/members/"+uid).set({name:name});
+ document.getElementById("roomInfo").innerText="Xona kodi: "+room;
+ openGame();
+}
+
+async function joinRoom(){
+ if(!uid) return alert("Bir oz kuting!");
+ const name=document.getElementById("playerName").value.trim();
+ room=document.getElementById("roomCode").value.trim().toUpperCase();
+ if(!name||!room) return alert("Ism va xona kodini kiriting!");
+ const snap=await db.ref("rooms/"+room+"/meta").get();
+ if(!snap.exists()) return alert("Bunday xona topilmadi!");
+ if(snap.val().state!=="lobby") return alert("O‘yin boshlangan!");
+ const members=await db.ref("rooms/"+room+"/members").get();
+ if(members.numChildren()>=16) return alert("Xona to‘la!");
+ await db.ref("rooms/"+room+"/members/"+uid).set({name:name});
+ isHost=snap.val().hostUid===uid;
+ openGame();
+}
+
+function openGame(){
+ document.getElementById("game").style.display="block";
+ db.ref("rooms/"+room+"/members").on("value",snap=>{
+  let html="";
+  snap.forEach(p=>{
+   html+="<div>"+p.val().name+"</div>";
+  });
+  document.getElementById("players").innerHTML=html;
+ });
+ db.ref("rooms/"+room+"/meta").on("value",snap=>{
+  const m=snap.val();
+  document.getElementById("startBtn").style.display=
+   m && m.hostUid===uid && m.state==="lobby" ? "inline-block":"none";
+ });
+ db.ref("rooms/"+room+"/cards/"+uid).on("value",snap=>{
+  if(snap.exists()){
+   const c=snap.val();
+   document.getElementById("myCard").innerHTML=
+    "<div class='card'><h2>🔒 SIZNING MAXFIY KARTANGIZ</h2><h3>"+c.title+"</h3><p>"+c.info+"</p></div>";
+  }
+ });
+}
+
+async function startGame(){
+ const members=await db.ref("rooms/"+room+"/members").get();
+ if(members.numChildren()<2) return alert("Kamida 2 o‘yinchi kerak!");
+ const cards=[
+  ["Kasb","Shifokor"],["Kasb","Muhandis"],["Kasb","O‘qituvchi"],
+  ["Kasb","Oshpaz"],["Kasb","Dasturchi"],["Kasb","Dehqon"],
+  ["Kasb","Haydovchi"],["Kasb","Olim"],
+  ["Sog‘liq","Sog‘lom"],["Sog‘liq","Allergiyasi bor"],
+  ["Yosh","25 yosh"],["Yosh","40 yosh"],
+  ["Buyum","Oziq-ovqat zaxirasi"],["Buyum","Dori qutisi"],
+  ["Sir","Maxfiy ma’lumotga egasiz"],["Sir","Sizda xarita bor"]
+ ];
+ const ids=[];
+ members.forEach(p=>ids.push(p.key));
+ for(let i=ids.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [ids[i],ids[j]]=[ids[j],ids[i]];
+ }
+ for(let i=0;i<ids.length;i++){
+  const c=cards[Math.floor(Math.random()*cards.length)];
+  await db.ref("rooms/"+room+"/cards/"+ids[i]).set({
+   title:c[0],info:c[1]
+  });
+ }
+ await db.ref("rooms/"+room+"/meta/state").set("started");
+ document.getElementById("startBtn").style.display="none";
+}
+</script>
+</body>
+</html>
