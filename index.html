@@ -127,6 +127,8 @@ function openGame(){
 async function startGame(){
  const members = await db.ref("rooms/"+room+"/members").get();
  const ids = [];
+ console.log("O‘YINCHILAR SONI:", members.numChildren());
+console.log("XONA KODI:", room);
  members.forEach(p => ids.push(p.key));
 
  if(ids.length < 2)
