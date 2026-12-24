@@ -90,8 +90,10 @@ async function joinRoom(){
  openGame();
 }
 
+
 function openGame(){
  document.getElementById("game").style.display="block";
+
  db.ref("rooms/"+room+"/members").on("value",snap=>{
   let html="";
   snap.forEach(p=>{
@@ -99,20 +101,27 @@ function openGame(){
   });
   document.getElementById("players").innerHTML=html;
  });
+
  db.ref("rooms/"+room+"/meta").on("value",snap=>{
   const m=snap.val();
   document.getElementById("startBtn").style.display=
-   m && m.hostUid===uid && m.state==="lobby" ? "inline-block":"none";
+   m && m.hostUid===uid && m.state==="lobby"
+   ? "inline-block":"none";
  });
+
  db.ref("rooms/"+room+"/cards/"+uid).on("value",snap=>{
   if(snap.exists()){
    const c=snap.val();
-let html="<div class='card'><h2>🔒 MAXFIY KARTALARINGIZ</h2>";
-for(const category in c){
- html+="<p><b>"+category+":</b> "+c[category]+"</p>";
-}
-html+="</div>";
-document.getElementById("myCard").innerHTML=html;
+   let html="<div class='card'><h2>🔒 MAXFIY KARTALARINGIZ</h2>";
+
+   for(const category in c){
+    html+="<p><b>"+category+":</b> "+c[category]+"</p>";
+   }
+
+   html+="</div>";
+   document.getElementById("myCard").innerHTML=html;
+  }
+ });
 }
 
 async function startGame(){
